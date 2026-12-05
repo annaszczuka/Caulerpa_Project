@@ -1,0 +1,16 @@
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+#Visualization
+*.json
+*.csv
+*.png
+
+# Training outputs
+checkpoints/
+results/
+data/
+inference/
