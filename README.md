@@ -71,6 +71,48 @@ Responsibilities:
 
 ---
 
+### SAM Baselines
+
+| File | Description |
+|---|---|
+| `sam3_baseline.py` | Implements the Segment Anything Model 3 baseline for morphological structure detection and counting. |
+| `sam_utils.py` | Contains supporting functions for SAM-based inference and evaluation.
+
+---
+
+## Training
+
+To train a model, run `train.py` from the project root directory.
+
+### Example: Morphology-Aware Augmentation
+
+The following command trains model V3 using the A0 morphology-aware augmentation configuration:
+
+```bash
+python train.py \
+    --data-root /home/morph/Projects/leaf_project/data/WELLS_ACTUAL_DATA/coco_newdataset \
+    --version 3 \
+    --augmentation morphology \
+    --experiment A0 \
+    --crop-probability 0.5 \
+    --output-dir frozen_v3_crop_experiment_A0_again \
+    --track-loss
+```
+### Training Arguments
+
+- `--data-root`: Path to the COCO dataset.
+- `--version`: Model architecture version (1, 2, or 3).
+- `--augmentation`: Augmentation strategy (`none`, `basic`, or `morphology`).
+- `--experiment`: Morphology-aware crop configuration.
+- `--crop-probability`: Probability of applying a random crop (default: 0.5).
+- `--output-dir`: Directory where model checkpoints and training logs are saved.
+- `--track-loss`: Optional flag to save training and validation loss history to CSV.
+
+Additional arguments include `--epochs`, `--batch-size`, `--image-size`, `--lr`, `--num-workers`, and `--no-pretrained`.
+
+Validation images are evaluated without augmentation.
+
+---
 ## Note on Legacy Checkpoints
 
 Some previously saved model checkpoints use the original version numbering (e.g., `v4` and `v5`). Model architectures were subsequently renumbered during development to `v1`, `v2`, and `v3`. 
@@ -79,10 +121,3 @@ For backward compatibility, `inference.py` accounts for this difference through 
 
 Please refer to the version mapping in `inference.py` when loading older checkpoints.
 --- 
-
-### SAM Baselines
-
-| File | Description |
-|---|---|
-| `sam3_baseline.py` | Implements the Segment Anything Model 3 baseline for morphological structure detection and counting. |
-| `sam_utils.py` | Contains supporting functions for SAM-based inference and evaluation.
