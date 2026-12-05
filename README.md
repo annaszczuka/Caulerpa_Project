@@ -69,6 +69,17 @@ Responsibilities:
 - Combines individual losses into a total training objective.
 - Handles auxiliary prediction losses for architectures with additional supervision.
 
+---
+
+## Note on Legacy Checkpoints
+
+Some previously saved model checkpoints use the original version numbering (e.g., `v4` and `v5`). Model architectures were subsequently renumbered during development to `v1`, `v2`, and `v3`. 
+
+For backward compatibility, `inference.py` accounts for this difference through an internal version mapping. Consequently, the version identifier associated with a legacy checkpoint may differ from the current model-version numbering.
+
+Please refer to the version mapping in `inference.py` when loading older checkpoints.
+--- 
+
 ### SAM Baselines
 
 | File | Description |
